@@ -118,7 +118,7 @@ func init() {
 	vi = validator.New()
 	vi.SetTagName("validate")
 	vi.RegisterTagNameFunc(getLabelTagName)
-	vi.RegisterValidation("httpmethod", httpmethod)
+	_ = vi.RegisterValidation("httpmethod", httpmethod)
 
 	eni := en.New()
 	uti := ut.New(eni)

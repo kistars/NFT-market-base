@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"net"
 	"net/http"
 	"time"
@@ -126,7 +125,7 @@ func (c *Client) GetResponse(req *http.Request) (*http.Response, []byte, error) 
 	}
 	defer response.Body.Close()
 
-	body, err := ioutil.ReadAll(response.Body)
+	body, err := io.ReadAll(response.Body)
 	if err != nil {
 		return nil, nil, errors.WithMessage(err, "read all response body err")
 	}
@@ -145,7 +144,7 @@ func (c *Client) GetResponseWithSizeLimit(req *http.Request, sizeLimit int64) (*
 	if sizeLimit != 0 && response.ContentLength > sizeLimit {
 		return nil, nil, errors.Wrapf(ErrBodySizeLimit, "length(MB):%d", response.ContentLength/MB)
 	}
-	body, err := ioutil.ReadAll(response.Body)
+	body, err := io.ReadAll(response.Body)
 	if err != nil {
 		return nil, nil, errors.WithMessage(err, "read all response body err")
 	}

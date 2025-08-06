@@ -3,9 +3,10 @@ package eip
 import (
 	"encoding/hex"
 	"errors"
-	"golang.org/x/crypto/sha3"
 	"strconv"
 	"strings"
+
+	"golang.org/x/crypto/sha3"
 )
 
 func ToCheckSumAddress(address string) (string, error) {
@@ -16,7 +17,7 @@ func ToCheckSumAddress(address string) (string, error) {
 	if strings.HasPrefix(address, "0x") {
 		address = address[2:]
 	}
-	
+
 	bytes, err := hex.DecodeString(address)
 	if err != nil {
 		return "", err

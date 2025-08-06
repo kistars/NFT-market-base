@@ -3,7 +3,7 @@ package xhttp
 import (
 	"bytes"
 	"context"
-	"io/ioutil"
+	"io"
 	"mime/multipart"
 	"net"
 	"net/http"
@@ -219,7 +219,7 @@ func GetExternalIP() (string, error) {
 	}
 	defer resp.Body.Close()
 
-	b, err := ioutil.ReadAll(resp.Body)
+	b, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return "", errors.WithMessage(err, "read all response body err")
 	}
@@ -283,13 +283,13 @@ func CopyHttpRequest(r *http.Request) (*http.Request, error) {
 	rClone := r.Clone(context.Background())
 	// 克隆请求体
 	if r.Body != nil {
-		body, err := ioutil.ReadAll(r.Body)
+		body, err := io.ReadAll(r.Body)
 		if err != nil {
 			return nil, err
 		}
 
-		r.Body = ioutil.NopCloser(bytes.NewReader(body))
-		rClone.Body = ioutil.NopCloser(bytes.NewReader(body))
+		r.Body = io.NopCloser(bytes.NewReader(body))
+		rClone.Body = io.NopCloser(bytes.NewReader(body))
 	}
 
 	return rClone, nil

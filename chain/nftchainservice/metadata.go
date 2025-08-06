@@ -42,7 +42,7 @@ func (s *Service) fetchNftMetadata(collectionAddr string, tokenID string) ([]byt
 	xzap.WithContext(s.ctx).Info("fetch nft metadata start",
 		zap.String("collection_addr", collectionAddr), zap.String("token_id", tokenID), zap.Time("start", beginTime))
 	defer func() {
-		xzap.WithContext(s.ctx).Info("fetch nft metadata end", zap.String("collection_addr", collectionAddr), zap.String("token_id", tokenID), zap.Float64("take", time.Now().Sub(beginTime).Seconds()))
+		xzap.WithContext(s.ctx).Info("fetch nft metadata end", zap.String("collection_addr", collectionAddr), zap.String("token_id", tokenID), zap.Float64("take", time.Since(beginTime).Seconds()))
 	}()
 
 	tokenId, _ := big.NewInt(0).SetString(tokenID, 10)
@@ -99,7 +99,7 @@ func (s *Service) FetchNftOwner(collectionAddr string, tokenID string) (common.A
 	xzap.WithContext(s.ctx).Info("fetch nft owner start",
 		zap.String("collection_addr", collectionAddr), zap.String("token_id", tokenID), zap.Time("start", beginTime))
 	defer func() {
-		xzap.WithContext(s.ctx).Info("fetch nft owner end", zap.String("collection_addr", collectionAddr), zap.String("token_id", tokenID), zap.Float64("take", time.Now().Sub(beginTime).Seconds()))
+		xzap.WithContext(s.ctx).Info("fetch nft owner end", zap.String("collection_addr", collectionAddr), zap.String("token_id", tokenID), zap.Float64("take", time.Since(beginTime).Seconds()))
 	}()
 
 	tokenId, _ := big.NewInt(0).SetString(tokenID, 10)

@@ -236,7 +236,7 @@ func (om *OrderManager) updateOrderState(orderId string, collectionAddr string) 
 }
 
 func (om *OrderManager) updateOrdersStatus(orderID string, orderStatus int) error {
-	if err := om.DB.WithContext(om.Ctx).Table(fmt.Sprintf("%s", gdb.GetMultiProjectOrderTableName(om.project, om.chain))).
+	if err := om.DB.WithContext(om.Ctx).Table(gdb.GetMultiProjectOrderTableName(om.project, om.chain)).
 		Where("order_id = ?", orderID).Update("order_status", orderStatus).Error; err != nil {
 		return errors.Wrap(err, "failed on update expired orders status")
 	}
