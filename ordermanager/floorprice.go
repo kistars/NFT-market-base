@@ -241,9 +241,9 @@ func (om *OrderManager) loadCollectionTradeInfo() error {
 		Select("id, address, floor_price").Where("1=1").Scan(&collections).Error; err != nil {
 		return errors.Wrap(err, "failed on get collection floor price")
 	}
-	var collectionAddrs []string
+	// var collectionAddrs []string
 	for _, collection := range collections {
-		collectionAddrs = append(collectionAddrs, collection.Address)
+		// collectionAddrs = append(collectionAddrs, collection.Address)
 		// 为每个集合初始化交易信息,包含地板价和订单优先队列
 		om.collectionOrders[strings.ToLower(collection.Address)] = &collectionTradeInfo{
 			floorPrice: collection.FloorPrice,

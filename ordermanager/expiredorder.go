@@ -75,6 +75,9 @@ func (om *OrderManager) orderExpiryProcess() {
 					p = p.Next
 				}
 			}
+		case <-om.Ctx.Done():
+			xzap.WithContext(om.Ctx).Error("orderExpiryProcess exit", zap.String("chain", om.chain))
+			return
 		}
 	}
 }
@@ -106,7 +109,7 @@ func (om *OrderManager) loadOrdersToQueue() error {
 		id = orders[len(orders)-1].ID
 	}
 
-	if totalOrders == nil || len(totalOrders) == 0 {
+	if len(totalOrders) == 0 {
 		return nil
 	}
 

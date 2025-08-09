@@ -57,7 +57,7 @@ type OrderManager struct {
 	// current time wheel index
 	CurrentIndex int64
 
-	collectionOrders map[string]*collectionTradeInfo
+	collectionOrders map[string]*collectionTradeInfo // 存每个NFT合约的地板价和所有订单信息
 
 	collectionListedCh chan string
 	project            string
